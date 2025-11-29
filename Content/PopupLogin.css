@@ -1,0 +1,90 @@
+﻿/* ----- NỀN MỜ ----- */
+.torano-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.55);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+    z-index: 998;
+}
+
+    /* Khi mở */
+    .torano-overlay.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+/* ----- KHUNG LOGIN ----- */
+.torano-login-panel {
+    position: fixed;
+    top: 0;
+    right: -420px;
+    width: 420px;
+    height: 100%;
+    background: #fff;
+    box-shadow: -2px 0 15px rgba(0,0,0,0.2);
+    transition: 0.4s ease;
+    z-index: 999;
+    padding: 35px 30px;
+}
+
+    .torano-login-panel.show {
+        right: 0;
+    }
+
+.torano-title {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* Input */
+.torano-login-form input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0 18px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+/* Nút Đăng nhập */
+.torano-submit {
+    width: 100%;
+    padding: 12px;
+    background: #222;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+    .torano-submit:hover {
+        background: #000;
+    }
+
+/* Nút X */
+.torano-close-btn {
+    font-size: 30px;
+    float: right;
+    cursor: pointer;
+}
+
+/* Link trợ giúp */
+.torano-helper {
+    font-size: 14px;
+    margin-top: 15px;
+    text-align: center;
+}
+
+    .torano-helper a {
+        color: #d50000;
+        font-weight: 600;
+    }

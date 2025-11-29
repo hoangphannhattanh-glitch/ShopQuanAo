@@ -1,0 +1,98 @@
+﻿@model IEnumerable<ShopQuanAo.Models.Product>
+
+@{
+    ViewBag.Title = "Quản lý Sản phẩm";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="admin-page-header">
+    <h2 class="page-title">Danh sách Sản phẩm</h2>
+
+    <div class="page-actions">
+        <div class="admin-card" style="margin-bottom: 20px; padding: 20px;">
+            @using (Html.BeginForm("Index", "Products", FormMethod.Get, new { @class = "form-inline" }))
+            {
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group" style="width: 100%;">
+                            <input type="text" name="searchString" value="@ViewBag.CurrentFilter" class="form-control" placeholder="Nhập tên sản phẩm..." style="width: 100%;" />
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="form-group" style="width: 100%;">
+                            @Html.DropDownList("categoryId", (SelectList)ViewBag.CategoryId, "--- Tất cả danh mục ---", new { @class = "form-control", style = "width: 100%;" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-5">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa fa-search"></i> Tìm kiếm
+                        </button>
+                        <a href="@Url.Action("Index", "Products")" class="btn btn-default" style="margin-left: 10px; border: 1px solid #ccc;">
+                            <i class="fa fa-refresh"></i> Làm mới
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+        <a href="@Url.Action("Create")" class="btn-add-new">
+            + Thêm sản phẩm mới
+        </a>
+    </div>
+    
+</div>
+
+<div class="admin-card">
+    <div class="card-body" style="padding: 0;">
+        <table class="table table-hover admin-table">
+            <thead>
+                <tr>
+                    <th style="width: 80px;">Ảnh</th>
+                    <th>Tên sản phẩm</th>
+                    <th>Danh mục</th>
+                    <th>Giá bán</th>
+                    <th>Size/Màu</th>
+                    <th style="text-align: center; width: 150px;">Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="product-thumb">
+                                @if (!string.IsNullOrEmpty(item.ImageUrl))
+                                {
+                                    <img src="@Url.Content(item.ImageUrl)" alt="@item.Name" />
+                                }
+                                else
+                                {
+                                    <span class="no-img">No Pic</span>
+                                }
+                            </div>
+                        </td>
+                        <td>
+                            <div class="product-name">@Html.DisplayFor(modelItem => item.Name)</div>
+                            <div class="product-desc-short">@item.Description</div>
+                        </td>
+                        <td>
+                            <span class="badge-category">@Html.DisplayFor(modelItem => item.Category.Name)</span>
+                        </td>
+                        <td style="font-weight: bold; color: #d40000;">
+                            @Html.DisplayFor(modelItem => item.Price) đ
+                        </td>
+                        <td>
+                            <span class="text-muted">@item.Size - @item.Color</span>
+                        </td>
+                        <td style="text-align: center;">
+                            <a href="@Url.Action("Edit", new { id=item.ProductId })" class="btn-action btn-edit" title="Sửa">Sửa</a>
+                            <a href="@Url.Action("Details", new { id=item.ProductId })" class="btn-action btn-view" title="Chi tiết">Xem</a>
+                            <a href="@Url.Action("Delete", new { id=item.ProductId })" class="btn-action btn-delete" title="Xóa">Xóa</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

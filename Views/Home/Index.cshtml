@@ -1,0 +1,101 @@
+﻿@{
+    ViewBag.Title = "Trang chủ";
+    int currentPage = ViewBag.CurrentPage ?? 1;
+    int totalPages = ViewBag.TotalPages ?? 1;
+    var categories = ViewBag.CategoriesList as IEnumerable<ShopQuanAo.Models.Category>;
+    var tags = ViewBag.TagsList as IEnumerable<ShopQuanAo.Models.Tag>;
+    var featured = ViewBag.Featured as IEnumerable<ShopQuanAo.Models.Product>;
+    var winter = ViewBag.Winter as IEnumerable<ShopQuanAo.Models.Product>;
+    var office = ViewBag.Office as IEnumerable<ShopQuanAo.Models.Product>;
+    var sport = ViewBag.Sport as IEnumerable<ShopQuanAo.Models.Product>;
+}
+<div class="slider home-slider" id="main-slider">
+    <div class="list">
+        <div class="item"><img src="@Url.Content("~/Images/slider1.jpg")"></div>
+        <div class="item"><img src="@Url.Content("~/Images/slider2.jpg")"></div>
+        <div class="item"><img src="@Url.Content("~/Images/slider3.jpg")"></div>
+    </div>
+
+    <div class="buttons">
+        <button id="prev">&#10094;</button>
+        <button id="next">&#10095;</button>
+    </div>
+
+    <ul class="dots">
+        <li class="active"></li>
+        <li></li>
+        <li></li>
+    </ul>
+</div>
+
+
+<div class="container section-wrapper">
+    <div class="section-header-flex">
+        <h2 class="section-title">DANH MỤC SẢN PHẨM</h2>
+        <div class="cate-nav-buttons">
+            <button id="catePrev"><i class="arrow-left">←</i></button>
+            <button id="cateNext"><i class="arrow-right">→</i></button>
+        </div>
+    </div>
+
+    <div class="cate-slider-container">
+        <div class="cate-track" id="cateTrack">
+
+            @if (ViewBag.CategoriesList != null)
+            {
+                foreach (var cat in (IEnumerable<ShopQuanAo.Models.Category>)ViewBag.CategoriesList)
+                {
+                    // Chỉ hiện các danh mục ĐÃ CÓ ẢNH
+                    if (!string.IsNullOrEmpty(cat.Image))
+                    {
+                        <div class="cate-card">
+                            <a href="@Url.Action("Category", "Home", new { name = cat.Name })">
+                                <div class="cate-img-box">
+                                    <img src="@Url.Content(cat.Image)" alt="@cat.Name" />
+                                </div>
+                                <div class="cate-info">
+                                    <span class="cate-name">@cat.Name</span>
+                                    <span class="cate-btn-circle">→</span>
+                                </div>
+                            </a>
+                        </div>
+                    }
+                }
+            }
+
+        </div>
+    </div>
+</div>
+
+<div class="main-content">
+    <div class="product-section-title">
+        <h2>Sản phẩm mới</h2>
+        <div class="underline"></div>
+    </div>
+    @{
+        ViewBag.SliderId = "featured";
+        ViewBag.TagName = "Sản Phẩm mới";
+    }
+
+    @Html.Partial("_ProductContent",
+        (IEnumerable<ShopQuanAo.Models.Product>)ViewBag.Featured
+    )  
+    <div class="product-section-title">
+        <h2>Danh mục sale</h2>
+        <div class="underline"></div>
+    </div>
+    @{ ViewBag.TagName = "Danh mục sale"; }
+    @Html.Partial("_ProductContent1",
+        (IEnumerable<ShopQuanAo.Models.Product>)ViewBag.SaleProducts // Assuming you define this ViewBag
+    )
+</div>
+
+
+
+    @section scripts {
+        @*<script src="@Url.Content("~/Scripts/app.js")"></script>*@
+        <script src="@Url.Content("~/Scripts/sp.js")"></script>
+        <script src="@Url.Content("~/Scripts/dsachsp.js")"></script>
+        <script src="@Url.Content("~/Scripts/slider.js")"></script>
+    }
+    }

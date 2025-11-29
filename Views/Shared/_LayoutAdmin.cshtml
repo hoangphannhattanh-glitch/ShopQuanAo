@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Trang Quản Trị</title>
+    <link rel="stylesheet" href="@Url.Content("~/content/HeaderAdmin.css")?v=1.1" />
+    <link rel="stylesheet" href="@Url.Content("~/content/Styleadmin.css")?v=1.1" />
+    <link rel="stylesheet" href="@Url.Content("~/content/PopupLogin.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/content/Loginpage.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/content/Style3.css")" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <a href="@Url.Action("Index", "Home")">
+                    <img src="@Url.Content("~/Images/toranologo.png")" alt="Logo" />
+                </a>
+            </div>
+            <nav class="sidebar-menu">
+                <ul>
+                    <li><a href="@Url.Action("Index", "Dashboard")">Dashboard</a></li>
+                    <li><a href="@Url.Action("Index", "Products")">Sản phẩm</a></li>
+                    <li><a href="@Url.Action("Index", "Categories")">Danh mục</a></li>
+                    <li><a href="@Url.Action("Index", "Tags")">Thẻ</a></li>
+                    <li><a href="@Url.Action("Index", "AdminOrders")">Đơn hàng</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            @RenderBody()
+        </main>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

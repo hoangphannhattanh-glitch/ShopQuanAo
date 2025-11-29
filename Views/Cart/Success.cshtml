@@ -1,0 +1,25 @@
+﻿@{
+    ViewBag.Title = "Đặt hàng thành công";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container success-page">
+    <div class="success-card">
+        <div class="icon-box">
+            <i class="fa fa-check-circle"></i>
+        </div>
+        <h2>ĐẶT HÀNG THÀNH CÔNG!</h2>
+        <p class="thank-you-msg">
+            Cảm ơn bạn đã mua sắm tại Shop.<br>
+            Đơn hàng của bạn đang được xử lý.
+        </p>
+        <div class="order-actions">
+            <a href="@Url.Action("Index", "Home")" class="btn-home">Về trang chủ</a>
+            <a href="@Url.Action("Index", "Orders")" class="btn-order">Xem đơn hàng</a>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="@Url.Content("~/content/success.css")" />
+}

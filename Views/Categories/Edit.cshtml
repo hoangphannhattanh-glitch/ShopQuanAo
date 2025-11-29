@@ -1,0 +1,86 @@
+﻿@model ShopQuanAo.Models.CategoryViewModel
+
+@{
+    ViewBag.Title = "Sửa Danh mục";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="admin-page-header">
+    <h2 class="page-title">Chỉnh sửa Danh mục</h2>
+    <div class="page-actions">
+        <a href="@Url.Action("Index")" class="btn-back">
+            <i class="fa fa-arrow-left"></i> Quay lại
+        </a>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="admin-card">
+            <div class="card-header">Thông tin Danh mục</div>
+            <div class="card-body">
+                @using (Html.BeginForm("Edit", "Categories", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(model => model.Category.CategoryId)
+                    @Html.HiddenFor(model => model.Category.Image) <div class="form-horizontal">
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Category.Name, "Tên Danh mục", htmlAttributes: new { @class = "control-label" })
+                            @Html.EditorFor(model => model.Category.Name, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.Category.Name, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Category.Description, "Mô tả", htmlAttributes: new { @class = "control-label" })
+                            @Html.EditorFor(model => model.Category.Description, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.Category.Description, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label">Ảnh đại diện</label>
+
+                            <div style="margin-bottom: 10px;">
+                                @if (!string.IsNullOrEmpty(Model.Category.Image))
+                                {
+                                    <img id="imagePreview" src="@Url.Content(Model.Category.Image)" style="max-width: 100%; max-height: 200px; border-radius: 4px; border: 1px solid #ddd;" />
+                                }
+                                else
+                                {
+                                    <img id="imagePreview" src="#" style="max-width: 100%; max-height: 200px; display: none;" />
+                                    <p class="text-muted small">(Chưa có ảnh)</p>
+                                }
+                            </div>
+
+                            <div class="upload-btn-wrapper">
+                                <button class="btn-upload">Thay đổi ảnh...</button>
+                                <input type="file" name="ImageFile" onchange="previewImage(this)" />
+                            </div>
+                        </div>
+
+                        <div class="form-group text-right" style="margin-top: 30px;">
+                            <input type="submit" value="Lưu thay đổi" class="btn-save-product" />
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    $('#imagePreview').attr('src', e.target.result);
+                    $('#imagePreview').show();
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+}

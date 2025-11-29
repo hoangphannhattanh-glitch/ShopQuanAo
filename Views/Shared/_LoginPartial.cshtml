@@ -1,0 +1,44 @@
+﻿@using Microsoft.AspNet.Identity
+
+@if (Request.IsAuthenticated)
+{
+    <div class="torano-user-wrapper">
+        <img src="@Url.Content("~/Images/UserIcon.png")" id="toranoUserIcon" class="torano-user-icon" />
+
+        <div class="torano-dropdown" id="toranoDropdown">
+            <div class="torano-arrow"></div>
+
+            <div class="torano-title">THÔNG TIN TÀI KHOẢN</div>
+            <div class="torano-username">@User.Identity.GetUserName()</div>
+
+            <ul class="torano-list">
+                <li><a href="@Url.Action("Index", "Manage")">Tài khoản của tôi</a></li>
+                <li><a href="@Url.Action("Index", "Orders")">Đơn hàng</a></li>
+                <li>
+                    @using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <a href="javascript:document.getElementById('logoutForm').submit()">Đăng xuất</a>
+                    }
+                </li>
+            </ul>
+        </div>
+    </div>
+}
+else
+{
+    <div class="torano-user-wrapper">
+        <img src="@Url.Content("~/Images/UserIcon.png")" id="toranoGuestIcon" class="torano-user-icon" />
+
+        <div class="torano-dropdown" id="toranoGuestDropdown">
+            <div class="torano-arrow"></div>
+
+            <div class="torano-title">THÔNG TIN TÀI KHOẢN</div>
+
+            <ul class="torano-list">
+                <li><a href="@Url.Action("Login", "Account")">Đăng nhập</a></li>
+                <li><a href="@Url.Action("Register", "Account")">Đăng ký</a></li>
+            </ul>
+        </div>
+    </div>
+}

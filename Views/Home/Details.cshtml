@@ -1,0 +1,141 @@
+﻿@model ShopQuanAo.Models.Product
+@{
+    ViewBag.Title = Model.Name;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="product-detail-page">
+
+    <div class="product-detail-wrapper">
+
+        <!-- LEFT: IMAGE GALLERY -->
+        <div class="product-detail-gallery">
+            <div class="main-image">
+                <img src="@Url.Content(Model.ImageUrl)" alt="@Model.Name" id="mainImg">
+                <span class="sale-badge">-20%</span>
+            </div>
+
+            <div class="thumb-list">
+                <img src="@Url.Content(Model.ImageUrl)" class="thumb active" onclick="changeImage(this)">
+                <img src="@Url.Content(Model.ImageUrl)" class="thumb" onclick="changeImage(this)">
+                <img src="@Url.Content(Model.ImageUrl)" class="thumb" onclick="changeImage(this)">
+            </div>
+        </div>
+
+        <!-- RIGHT: PRODUCT INFO -->
+        <div class="product-detail-info">
+            <h1 class="p-title">@Model.Name</h1>
+
+            <div class="p-meta">
+                <span>Mã SP: <strong>#@Model.ProductId</strong></span>
+                <span style="margin: 0 10px;">|</span>
+
+                <span>
+                    Tình trạng:
+                    @if (Model.Quantity > 0)
+                    {
+                        <span style="color:#28a745; font-weight:bold;">Còn hàng (@Model.Quantity)</span>
+                    }
+                    else
+                    {
+                        <span style="color:red; font-weight:bold;">Hết hàng</span>
+                    }
+                </span>
+            </div>
+
+            <div class="p-price-box">
+                <span class="new-price">@Model.Price.ToString("N0")₫</span>
+                <span class="old-price">@((Model.Price * 1.2m).ToString("N0"))₫</span>
+                <span class="sale-badge">Tiết kiệm 20%</span>
+            </div>
+
+            <div class="p-option">
+                <label>Màu sắc:</label>
+                <div class="option-group">
+                    <button class="opt @(Model.Color=="Black"?"active":"")">Đen</button>
+                    <button class="opt @(Model.Color=="White"?"active":"")">Trắng</button>
+                    <button class="opt @(Model.Color=="Blue"?"active":"")">Xanh</button>
+                </div>
+            </div>
+
+            <div class="p-option">
+                <label>Kích thước:</label>
+                <div class="option-group">
+                    <button class="opt @(Model.Size=="S"?"active":"")">S</button>
+                    <button class="opt @(Model.Size=="M"?"active":"")">M</button>
+                    <button class="opt @(Model.Size=="L"?"active":"")">L</button>
+                    <button class="opt @(Model.Size=="XL"?"active":"")">XL</button>
+                </div>
+            </div>
+
+            <div class="p-quantity">
+                <label>Số lượng:</label>
+                <div class="qty-box">
+                    <button type="button" onclick="this.nextElementSibling.stepDown()">-</button>
+                    <input type="number" value="1" min="1" max="10">
+                    <button type="button" onclick="this.previousElementSibling.stepUp()">+</button>
+                </div>
+            </div>
+
+            <div class="action-buttons" style="display: flex; gap: 20px;">
+                @if (Model.Quantity > 0)
+                {
+                    <a href="@Url.Action("AddToCart", "Cart", new { id = Model.ProductId, quantity = 1 })" class="btn-add-cart">
+                        THÊM VÀO GIỎ
+                    </a>
+
+                    <a href="@Url.Action("BuyNow", "Cart", new { id = Model.ProductId, quantity = 1 })" class="btn-buy-now">
+                        MUA NGAY
+                    </a>
+                }
+                else
+                {
+                    <button class="btn-disabled" disabled style="background:#ccc; color:#666; width:100%; padding:15px; border:none; font-weight:bold;">
+                        TẠM THỜI HẾT HÀNG
+                    </button>
+                }
+            </div>
+
+            <div class="p-desc">
+                <h3>Mô tả sản phẩm</h3>
+                <div class="desc-content">@Model.Description</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RELATED PRODUCTS -->
+    @if (ViewBag.RelatedProducts != null)
+    {
+        <div class="related-products">
+            <h2>SẢN PHẨM LIÊN QUAN</h2>
+            <div class="related-list">
+                @foreach (var item in (IEnumerable<ShopQuanAo.Models.Product>)ViewBag.RelatedProducts)
+                {
+                    @Html.Partial("_ProductItem", item)
+                }
+            </div>
+        </div>
+    }
+</div>
+
+
+@section Scripts {
+    <script>
+        function changeImage(el) {
+            document.getElementById("mainImg").src = el.src;
+            document.querySelectorAll(".product-detail-page .thumb").forEach(x => x.classList.remove("active"));
+            el.classList.add("active");
+        }
+
+        document.querySelectorAll(".product-detail-page .opt").forEach(btn => {
+            btn.addEventListener("click", () => {
+                btn.parentElement.querySelectorAll(".opt").forEach(x => x.classList.remove("active"));
+                btn.classList.add("active");
+            });
+        });
+    </script>
+}
+
+@section Styles {
+    <link rel="stylesheet" href="@Url.Content("~/content/Details.css")" />
+}

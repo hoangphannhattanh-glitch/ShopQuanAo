@@ -1,0 +1,72 @@
+﻿.torano-user-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.torano-user-icon {
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+}
+
+.torano-dropdown {
+    position: absolute;
+    right: 0;
+    top: 40px;
+    width: 270px;
+    background: #fff;
+    border-radius: 6px;
+    padding: 18px;
+    box-shadow: 0px 4px 20px rgba(0,0,0,0.15);
+    display: none;
+    z-index: 500;
+}
+
+/* Mũi tên tam giác giống TORANO */
+.torano-arrow {
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 10px solid white;
+    position: absolute;
+    top: -10px;
+    right: 5px; /* chỉnh vị trí theo icon */
+}
+
+/* Tiêu đề */
+.torano-title {
+    font-weight: 600;
+    letter-spacing: 1px;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+/* Username */
+.torano-username {
+    font-size: 14px;
+    margin-bottom: 12px;
+    color: #444;
+}
+
+/* Danh sách */
+.torano-list {
+    padding: 0;
+    margin: 0;
+}
+
+    .torano-list li {
+        list-style-type: disc;
+        margin-left: 20px;
+        padding: 6px 0;
+    }
+
+        .torano-list li a {
+            text-decoration: none;
+            color: #000;
+            font-size: 14px;
+        }
+
+            .torano-list li a:hover {
+                color: #e60023;
+            }

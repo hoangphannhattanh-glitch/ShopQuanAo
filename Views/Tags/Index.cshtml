@@ -1,0 +1,47 @@
+﻿@model IEnumerable<ShopQuanAo.Models.Tag>
+
+@{
+    ViewBag.Title = "Quản lý Thẻ";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml"; // Dùng layout Admin
+}
+
+<div class="admin-page-header">
+    <h2 class="page-title">Quản lý Thẻ (Tags)</h2>
+    <div class="page-actions">
+        <a href="@Url.Action("Create")" class="btn-add-new">
+            + Thêm thẻ mới
+        </a>
+    </div>
+</div>
+
+<div class="admin-card">
+    <div class="card-body" style="padding: 0;">
+        <table class="table table-hover admin-table">
+            <thead>
+                <tr>
+                    <th style="width: 80px; text-align: center;">ID</th>
+                    <th>Tên Thẻ</th>
+                    <th style="text-align: center; width: 150px;">Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td style="text-align: center; font-weight: bold; color: #888;">
+                            #@Html.DisplayFor(modelItem => item.TagId)
+                        </td>
+                        <td>
+                            <span class="badge-tag">@Html.DisplayFor(modelItem => item.Name)</span>
+                        </td>
+                        <td style="text-align: center;">
+                            <a href="@Url.Action("Edit", new { id=item.TagId })" class="btn-action btn-edit" title="Sửa">Sửa</a>
+                            <a href="@Url.Action("Details", new { id=item.TagId })" class="btn-action btn-view" title="Chi tiết">Xem</a>
+                            <a href="@Url.Action("Delete", new { id=item.TagId })" class="btn-action btn-delete" title="Xóa">Xóa</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

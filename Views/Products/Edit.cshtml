@@ -1,0 +1,131 @@
+﻿@model ShopQuanAo.Models.ProductViewModel
+
+@{
+    ViewBag.Title = "Chỉnh sửa Sản phẩm";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="admin-page-header">
+    <h2 class="page-title">Chỉnh sửa Sản phẩm</h2>
+    <div class="page-actions">
+        <a href="@Url.Action("Index")" class="btn-back"><i class="fa fa-arrow-left"></i> Quay lại</a>
+    </div>
+</div>
+
+@using (Html.BeginForm("Edit", "Products", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.Product.ProductId)
+    @Html.HiddenFor(model => model.Product.ImageUrl) <div class="row">
+        <div class="col-md-8">
+            <div class="admin-card">
+                <div class="card-header">Thông tin chung</div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label class="control-label">Tên sản phẩm</label>
+                        @Html.EditorFor(model => model.Product.Name, new { htmlAttributes = new { @class = "form-control" } })
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">Mô tả</label>
+                        @Html.TextAreaFor(model => model.Product.Description, new { @class = "form-control", rows = "6" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <div class="card-header">Dữ liệu sản phẩm</div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="control-label">Giá bán (VNĐ)</label>
+                                @Html.TextBoxFor(model => model.Product.Price, "{0:0}", new { @class = "form-control", type = "number" })
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="control-label">Số lượng tồn kho</label>
+                                @Html.EditorFor(model => model.Product.Quantity, new { htmlAttributes = new { @class = "form-control", type = "number", min = "0", Value = "10" } })
+                                @Html.ValidationMessageFor(model => model.Product.Quantity, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="control-label">Màu sắc</label>
+                                @Html.EditorFor(model => model.Product.Color, new { htmlAttributes = new { @class = "form-control" } })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="control-label">Size</label>
+                                @Html.EditorFor(model => model.Product.Size, new { htmlAttributes = new { @class = "form-control" } })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="admin-card">
+                <div class="card-header">Hình ảnh</div>
+                <div class="card-body text-center">
+                    <div class="image-preview-container">
+                        <img id="imagePreview" src="@(string.IsNullOrEmpty(Model.Product.ImageUrl) ? "https://via.placeholder.com/300x300" : Url.Content(Model.Product.ImageUrl))" />
+                    </div>
+                    <div class="upload-btn-wrapper">
+                        <button class="btn-upload">Thay đổi ảnh</button>
+                        <input type="file" name="ImageFile" onchange="previewImage(this)" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <div class="card-header">Danh mục</div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label>Danh mục</label>
+                        @Html.DropDownListFor(model => model.Product.CategoryId,
+                                             new SelectList(Model.Categories, "CategoryId", "Name", Model.Product.CategoryId),
+                                             new { @class = "form-control" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <div class="card-header">Tags</div>
+                <div class="card-body">
+                    <div class="tags-container">
+                        @foreach (var tag in Model.AllTags)
+                        {
+                            bool isChecked = Model.SelectedTagIds.Contains(tag.TagId);
+                            <label class="tag-item">
+                                <input type="checkbox" name="SelectedTagIds" value="@tag.TagId" @(isChecked ? "checked" : "") />
+                                <span class="tag-text">@tag.Name</span>
+                            </label>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn-save-product">Lưu thay đổi</button>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function (e) { $('#imagePreview').attr('src', e.target.result); }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+}

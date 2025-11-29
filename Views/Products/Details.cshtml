@@ -1,0 +1,65 @@
+﻿@model ShopQuanAo.Models.Product
+
+@{
+    ViewBag.Title = "Chi tiết Sản phẩm";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="admin-page-header">
+    <h2 class="page-title">Chi tiết Sản phẩm: @Model.Name</h2>
+    <div class="page-actions">
+        <a href="@Url.Action("Edit", new { id = Model.ProductId })" class="btn btn-warning btn-sm" style="margin-right: 5px;">Sửa</a>
+        <a href="@Url.Action("Index")" class="btn-back">Quay lại</a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="admin-card">
+            <div class="card-body text-center">
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <img src="@Url.Content(Model.ImageUrl)" class="img-responsive img-thumbnail" style="max-width: 100%;" />
+                }
+                else
+                {
+                    <div class="alert alert-warning">Chưa có hình ảnh</div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="admin-card">
+            <div class="card-header">Thông tin chi tiết</div>
+            <div class="card-body">
+                <table class="table table-bordered">
+                    <tr>
+                        <th width="150px">Tên sản phẩm</th>
+                        <td>@Model.Name</td>
+                    </tr>
+                    <tr>
+                        <th>Danh mục</th>
+                        <td><span class="badge-category">@Model.Category.Name</span></td>
+                    </tr>
+                    <tr>
+                        <th>Giá bán</th>
+                        <td class="text-danger font-bold">@Model.Price.ToString("N0") đ</td>
+                    </tr>
+                    <tr>
+                        <th>Màu sắc</th>
+                        <td>@Model.Color</td>
+                    </tr>
+                    <tr>
+                        <th>Size</th>
+                        <td>@Model.Size</td>
+                    </tr>
+                    <tr>
+                        <th>Mô tả</th>
+                        <td>@Model.Description</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

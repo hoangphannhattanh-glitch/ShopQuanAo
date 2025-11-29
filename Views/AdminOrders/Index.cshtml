@@ -1,0 +1,58 @@
+﻿@model IEnumerable<ShopQuanAo.Models.Order>
+
+@{
+    ViewBag.Title = "Quản lý Đơn hàng";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="admin-page-header">
+    <h2 class="page-title">QUẢN LÝ ĐƠN HÀNG</h2>
+</div>
+
+<div class="admin-card">
+    <div class="card-body" style="padding: 0;">
+        <table class="table table-hover admin-table">
+            <thead>
+                <tr>
+                    <th>Mã Đơn</th>
+                    <th>Khách hàng</th>
+                    <th>Ngày đặt</th>
+                    <th>Tổng tiền</th>
+                    <th>Trạng thái</th>
+                    <th style="text-align: center;">Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td><strong>#@item.OrderId</strong></td>
+                        <td>
+                            @item.ShipName <br />
+                            <small class="text-muted">@item.ShipPhone</small>
+                        </td>
+                        <td>@item.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td style="color: #d40000; font-weight: bold;">@item.TotalAmount.ToString("N0")₫</td>
+                        <td>
+                            @if (item.Status == "Đang xử lý")
+                            {
+                                <span class="label label-warning" style="padding: 5px;">@item.Status</span>
+                            }
+                            else if (item.Status == "Đã giao")
+                            {
+                                <span class="label label-success" style="padding: 5px;">@item.Status</span>
+                            }
+                            else
+                            {
+                                <span class="label label-default" style="padding: 5px;">@item.Status</span>
+                            }
+                        </td>
+                        <td style="text-align: center;">
+                            <a href="@Url.Action("Details", new { id=item.OrderId })" class="btn-action btn-view">Chi tiết</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

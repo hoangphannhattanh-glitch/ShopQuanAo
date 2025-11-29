@@ -1,0 +1,212 @@
+﻿@model IEnumerable<ShopQuanAo.Models.Order>
+@{
+    ViewBag.Title = "Lịch sử đơn hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container" style="margin-top: 40px; margin-bottom: 60px;">
+
+    <div class="order-history-title" style="text-align: center; margin-bottom: 40px;">
+        <h2 style="font-size: 24px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;">LỊCH SỬ MUA HÀNG</h2>
+        <div style="width: 60px; height: 3px; background: #000; margin: 10px auto;"></div>
+    </div>
+
+    <div class="order-history-wrapper">
+        @if (!Model.Any())
+        {
+            <div class="empty-order">
+                <img src="https://cdn-icons-png.flaticon.com/512/2038/2038854.png" alt="Empty" style="width: 80px; margin-bottom: 20px; opacity: 0.5;">
+                <p>Bạn chưa có đơn hàng nào.</p>
+                <a href="@Url.Action("Index", "Home")" class="btn-go-shop">MUA SẮM NGAY</a>
+            </div>
+        }
+        else
+        {
+            <table class="order-table">
+                <thead>
+                    <tr>
+                        <th>Mã đơn</th>
+                        <th>Ngày đặt</th>
+                        <th>Người nhận</th>
+                        <th>Tổng tiền</th>
+                        <th>Trạng thái</th>
+                        <th style="text-align: right;">Chi tiết</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="order-id">#@item.OrderId</td>
+                            <td>@item.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>
+                                <span style="font-weight: 600; color: #333;">@item.ShipName</span><br />
+                                <span style="font-size: 12px; color: #888;">@item.ShipPhone</span>
+                            </td>
+                            <td class="order-total">@item.TotalAmount.ToString("N0")₫</td>
+                            <td>
+                                @if (item.Status == "Đang xử lý")
+                                {
+                                    <span class="status-badge status-pending">@item.Status</span>
+                                }
+                                else if (item.Status == "Đang giao hàng")
+                                {
+                                    <span class="status-badge status-shipping">@item.Status</span>
+                                }
+                                else if (item.Status == "Đã giao")
+                                {
+                                    <span class="status-badge status-completed">@item.Status</span>
+                                }
+                                else
+                                {
+                                    <span class="status-badge status-cancelled">@item.Status</span>
+                                }
+                            </td>
+                            <td style="text-align: right;">
+                                <a href="@Url.Action("Details", "Orders", new { id = item.OrderId })" class="btn-view-detail">
+                                    Xem <i class="fa fa-angle-right"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>
+<style>
+     /* ==================================================
+    CSS CHO TRANG LỊCH SỬ ĐƠN HÀNG
+    ================================================== */
+
+     .order-history-wrapper {
+         background: #fff;
+         border-radius: 8px;
+         box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+         overflow: hidden; /* Để bo góc bảng */
+         border: 1px solid #eee;
+     }
+
+     /* Bảng */
+     .order-table {
+         width: 100%;
+         border-collapse: collapse;
+     }
+
+         .order-table th {
+             background-color: #f8f9fa;
+             text-align: left;
+             padding: 18px 20px;
+             font-weight: 700;
+             color: #555;
+             font-size: 13px;
+             text-transform: uppercase;
+             border-bottom: 2px solid #eee;
+         }
+
+         .order-table td {
+             padding: 20px;
+             border-bottom: 1px solid #f1f1f1;
+             vertical-align: middle;
+             color: #333;
+             font-size: 14px;
+         }
+
+         .order-table tr:last-child td {
+             border-bottom: none;
+         }
+
+         .order-table tr:hover {
+             background-color: #fafafa;
+         }
+
+     /* Các thành phần trong bảng */
+     .order-id {
+         font-weight: bold;
+         color: #000;
+         font-family: monospace;
+         font-size: 15px;
+     }
+
+     .order-total {
+         color: #d40000;
+         font-weight: bold;
+         font-size: 15px;
+     }
+
+     /* Badge Trạng thái */
+     .status-badge {
+         padding: 5px 12px;
+         border-radius: 20px;
+         font-size: 12px;
+         font-weight: 600;
+         display: inline-block;
+     }
+
+     .status-pending {
+         background: #fff3cd;
+         color: #856404;
+     }
+     /* Vàng - Đang xử lý */
+     .status-shipping {
+         background: #cce5ff;
+         color: #004085;
+     }
+     /* Xanh dương - Đang giao */
+     .status-completed {
+         background: #d4edda;
+         color: #155724;
+     }
+     /* Xanh lá - Đã giao */
+     .status-cancelled {
+         background: #f8d7da;
+         color: #721c24;
+     }
+     /* Đỏ - Đã hủy */
+
+     /* Nút Xem chi tiết */
+     .btn-view-detail {
+         text-decoration: none;
+         color: #333;
+         border: 1px solid #ddd;
+         padding: 6px 15px;
+         border-radius: 4px;
+         font-size: 13px;
+         transition: 0.3s;
+         display: inline-block;
+     }
+
+         .btn-view-detail:hover {
+             background: #333;
+             color: #fff;
+             border-color: #333;
+         }
+
+     /* Trường hợp giỏ hàng trống */
+     .empty-order {
+         text-align: center;
+         padding: 60px 20px;
+     }
+
+         .empty-order p {
+             color: #888;
+             margin-bottom: 20px;
+         }
+
+     .btn-go-shop {
+         display: inline-block;
+         padding: 12px 30px;
+         background: #d40000;
+         color: #fff;
+         text-decoration: none;
+         font-weight: bold;
+         border-radius: 4px;
+         text-transform: uppercase;
+         transition: 0.3s;
+     }
+
+         .btn-go-shop:hover {
+             background: #b30000;
+             color: #fff;
+         }
+</style>

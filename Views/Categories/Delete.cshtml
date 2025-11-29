@@ -1,0 +1,44 @@
+﻿@model ShopQuanAo.Models.Category
+@{
+    ViewBag.Title = "Xóa Danh mục";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="delete-page-body" style="min-height: 80vh;">
+    <div class="delete-confirmation-card">
+        <div class="card-header-warning">
+            <i class="fa fa-exclamation-triangle header-icon"></i>
+            <h2>Xác nhận xóa danh mục</h2>
+        </div>
+
+        <div class="card-content">
+            <p class="warning-text">Hành động này <strong>không thể hoàn tác</strong>. Bạn có chắc chắn muốn xóa danh mục này?</p>
+
+            <div class="product-summary-box">
+                <div class="product-thumb" style="display: flex; align-items: center; justify-content: center; background-color: #f0f0f0;">
+                    <i class="fa fa-list-ul" style="font-size: 30px; color: #888;"></i>
+                </div>
+
+                <div class="product-info">
+                    <h3 class="product-title">@Model.Name</h3>
+                    <p class="product-meta">ID: #@Model.CategoryId</p>
+                    <p class="product-price" style="color: #666; font-size: 13px; font-weight: normal;">
+                        @(string.IsNullOrEmpty(Model.Description) ? "(Không có mô tả)" : Model.Description)
+                    </p>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <a href="@Url.Action("Index")" class="btn btn-cancel">Hủy bỏ</a>
+
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-delete">
+                        <i class="fa fa-trash"></i> Xóa vĩnh viễn
+                    </button>
+                }
+            </div>
+        </div>
+    </div>
+</div>

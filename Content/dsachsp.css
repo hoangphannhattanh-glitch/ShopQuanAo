@@ -1,0 +1,150 @@
+﻿/* --- CSS CHO DANH MỤC SẢN PHẨM (SLIDER) --- */
+
+/* Wrapper bao ngoài */
+.section-wrapper {
+    flex-direction: column; /* Xếp dọc: Tiêu đề trên, Slider dưới */
+    margin-top: 50px;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+/* Header: Tiêu đề và nút bấm */
+.section-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-size: 24px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Nút điều hướng */
+.cate-nav-buttons button {
+    background: none;
+    border: 1px solid #ddd;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    transition: 0.3s;
+    margin-left: 10px;
+}
+
+    .cate-nav-buttons button:hover {
+        background: #000;
+        color: #fff;
+        border-color: #000;
+    }
+
+/* --- KHUNG SLIDER --- */
+.cate-slider-container {
+    width: 100%;
+    overflow: hidden; /* Che phần bị tràn */
+}
+
+.cate-track {
+    display: flex;
+    gap: 20px; /* Khoảng cách giữa các hình */
+    transition: transform 0.5s ease-in-out; /* Hiệu ứng trượt mượt */
+}
+
+/* --- THẺ DANH MỤC (CARD) --- */
+.cate-card {
+    min-width: 280px; /* Chiều rộng cố định */
+    height: 400px; /* Chiều cao cố định */
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.cate-img-box {
+    width: 100%;
+    height: 100%;
+}
+
+    .cate-img-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+    }
+
+.cate-card:hover .cate-img-box img {
+    transform: scale(1.05); /* Zoom nhẹ khi hover */
+}
+
+/* Thông tin đè lên ảnh */
+.cate-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cate-name {
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.cate-btn-circle {
+    width: 35px;
+    height: 35px;
+    background: #fff;
+    color: #000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.cate-card:hover .cate-btn-circle {
+    background: #000;
+    color: #fff;
+}
+/* --- NÚT XEM TẤT CẢ --- */
+.view-all-container {
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+.btn-view-all {
+    display: inline-block;
+    padding: 12px 40px;
+    border: 1px solid #333;
+    color: #333;
+    text-decoration: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: 0.3s;
+    background: transparent;
+}
+
+    .btn-view-all:hover {
+        background: #333;
+        color: #fff;
+    }
+
+/* --- RESPONSIVE CHI TIẾT SẢN PHẨM --- */
+@media (max-width: 768px) {
+    .detail-wrapper {
+        grid-template-columns: 1fr !important; /* Chuyển thành 1 cột trên mobile */
+    }
+}

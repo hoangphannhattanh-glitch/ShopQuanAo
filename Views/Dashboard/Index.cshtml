@@ -1,0 +1,141 @@
+﻿@model IEnumerable<ShopQuanAo.Models.Order>
+@{
+    ViewBag.Title = "Bảng điều khiển";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="admin-page-header">
+    <h2 class="page-title">TỔNG QUAN</h2>
+</div>
+
+<div class="row">
+    <div class="col-md-3">
+        <div class="stat-card bg-blue">
+            <div class="stat-icon"><i class="fa fa-money"></i></div>
+            <div class="stat-info">
+                <h4>Doanh thu</h4>
+                <p>@(((decimal)ViewBag.TotalRevenue).ToString("N0"))₫</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card bg-green">
+            <div class="stat-icon"><i class="fa fa-shopping-cart"></i></div>
+            <div class="stat-info">
+                <h4>Đơn hàng</h4>
+                <p>@ViewBag.TotalOrders</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card bg-orange">
+            <div class="stat-icon"><i class="fa fa-shirt"></i></div>
+            <div class="stat-info">
+                <h4>Sản phẩm</h4>
+                <p>@ViewBag.TotalProducts</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card bg-red">
+            <div class="stat-icon"><i class="fa fa-list"></i></div>
+            <div class="stat-info">
+                <h4>Danh mục</h4>
+                <p>@ViewBag.TotalCategories</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="admin-card" style="margin-top: 30px;">
+    <div class="card-header">
+        <h4 style="margin:0; font-size:16px; font-weight:bold;">Đơn hàng mới nhất</h4>
+    </div>
+    <div class="card-body" style="padding: 0;">
+        <table class="table table-hover admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Khách hàng</th>
+                    <th>Ngày đặt</th>
+                    <th>Tổng tiền</th>
+                    <th>Trạng thái</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>#@item.OrderId</td>
+                        <td>@item.ShipName</td>
+                        <td>@item.OrderDate.ToString("dd/MM/yyyy")</td>
+                        <td style="color:#d40000; font-weight:bold">@item.TotalAmount.ToString("N0")₫</td>
+                        <td>
+                            <span class="label label-warning">@item.Status</span>
+                        </td>
+                        <td>
+                            <a href="@Url.Action("Details", "AdminOrders", new { id = item.OrderId })" class="btn btn-xs btn-info">Xem</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .stat-card {
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        margin-bottom: 20px;
+        border-left: 5px solid transparent;
+    }
+
+        .stat-card.bg-blue {
+            border-left-color: #007bff;
+        }
+
+        .stat-card.bg-green {
+            border-left-color: #28a745;
+        }
+
+        .stat-card.bg-orange {
+            border-left-color: #ffc107;
+        }
+
+        .stat-card.bg-red {
+            border-left-color: #dc3545;
+        }
+
+    .stat-icon {
+        width: 50px;
+        height: 50px;
+        background: #f4f6f9;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        margin-right: 15px;
+        color: #555;
+    }
+
+    .stat-info h4 {
+        margin: 0 0 5px 0;
+        font-size: 14px;
+        color: #888;
+        text-transform: uppercase;
+    }
+
+    .stat-info p {
+        margin: 0;
+        font-size: 24px;
+        font-weight: bold;
+        color: #333;
+    }
+</style>

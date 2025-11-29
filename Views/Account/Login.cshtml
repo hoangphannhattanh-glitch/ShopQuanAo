@@ -1,0 +1,52 @@
+﻿@model ShopQuanAo.Models.LoginViewModel
+@{
+    ViewBag.Title = "Đăng nhập";
+    // Đảm bảo vẫn dùng Layout chung
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="auth-page-container">
+    <div class="auth-content-wrapper">
+
+        <div class="auth-tabs">
+            <span class="auth-tab-link active">Đăng nhập</span>
+            <span class="auth-tab-divider">|</span>
+            <a href="@Url.Action("Register", "Account")" class="auth-tab-link">Đăng ký</a>
+        </div>
+
+        @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "auth-form-body", role = "form" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <p style="text-align:center; color: #666; font-size: 14px;">Vui lòng nhập email và mật khẩu của bạn:</p>
+
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="form-group">
+                @Html.TextBoxFor(m => m.Email, new { @class = "form-control", placeholder = "Vui lòng nhập email của bạn" })
+                @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+            </div>
+            <div class="form-group">
+                @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = "Vui lòng nhập mật khẩu" })
+                @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn-submit-auth">ĐĂNG NHẬP</button>
+            </div>
+
+            <div class="auth-links">
+                <p>Bạn chưa có tài khoản? @Html.ActionLink("Đăng ký", "Register")</p>
+                <p>Bạn quên mật khẩu? <a href="#">Quên mật khẩu?</a></p>
+            </div>
+        }
+    </div>
+</div>
+
+@section styles {
+    <link href="@Url.Content("~/Content/Style3.css")?v=1.0" rel="stylesheet" type="text/css" />
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

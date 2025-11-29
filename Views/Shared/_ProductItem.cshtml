@@ -1,0 +1,21 @@
+﻿@model ShopQuanAo.Models.Product
+
+<div class="product-card"
+     data-category="@(Model.Category?.Name?.ToLower() ?? "")"
+     data-color="@(Model.Color?.ToLower() ?? "")"
+     data-size="@(Model.Size?.ToUpper() ?? "")"
+     data-price="@Model.Price">
+
+    <a href="@Url.Action("Details", "Home", new { id = Model.ProductId })" style="text-decoration:none; color:inherit;">
+        <div class="card-img-wrap">
+            <img src="@(string.IsNullOrEmpty(Model.ImageUrl) ? Url.Content("~/Images/no-image.png") : Url.Content(Model.ImageUrl))" alt="@Model.Name">
+            <span class="badge-sale">HOT</span>
+        </div>
+        <div class="card-info">
+            <h4>@Model.Name</h4>
+            <div class="price-box">
+                <span class="price-new">@Model.Price.ToString("N0")₫</span>
+            </div>
+        </div>
+    </a>
+</div>

@@ -1,0 +1,140 @@
+﻿@model ShopQuanAo.Models.ProductViewModel
+
+@{
+    ViewBag.Title = "Thêm Sản phẩm mới";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="admin-page-header">
+    <h2 class="page-title">Thêm Sản Phẩm Mới</h2>
+    <div class="page-actions">
+        <a href="@Url.Action("Index")" class="btn-back">
+            <i class="fa fa-arrow-left"></i> Quay lại danh sách
+        </a>
+    </div>
+</div>
+
+@using (Html.BeginForm("Create", "Products", FormMethod.Post, new { enctype = "multipart/form-data", id = "createProductForm" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="admin-card">
+                <div class="card-header">Thông tin chung</div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label class="control-label">Tên sản phẩm <span class="text-danger">*</span></label>
+                        @Html.EditorFor(model => model.Product.Name, new { htmlAttributes = new { @class = "form-control", placeholder = "Nhập tên sản phẩm..." } })
+                        @Html.ValidationMessageFor(model => model.Product.Name, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group">
+                        <label class="control-label">Mô tả chi tiết</label>
+                        @Html.TextAreaFor(model => model.Product.Description, new { @class = "form-control", rows = "6", placeholder = "Mô tả chi tiết sản phẩm..." })
+                        @Html.ValidationMessageFor(model => model.Product.Description, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <div class="card-header">Dữ liệu sản phẩm</div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="control-label">Giá bán (VNĐ) <span class="text-danger">*</span></label>
+                                @Html.EditorFor(model => model.Product.Price, new { htmlAttributes = new { @class = "form-control", type = "number", min = "0" } })
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="control-label">Số lượng tồn kho</label>
+                                @Html.EditorFor(model => model.Product.Quantity, new { htmlAttributes = new { @class = "form-control", type = "number", min = "0", Value = "10" } })
+                                @Html.ValidationMessageFor(model => model.Product.Quantity, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="control-label">Màu sắc</label>
+                                @Html.EditorFor(model => model.Product.Color, new { htmlAttributes = new { @class = "form-control" } })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="control-label">Kích thước (Size)</label>
+                                @Html.EditorFor(model => model.Product.Size, new { htmlAttributes = new { @class = "form-control", placeholder = "VD: S, M, L, XL" } })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="admin-card">
+                <div class="card-header">Hình ảnh đại diện</div>
+                <div class="card-body text-center">
+                    <div class="image-preview-container">
+                        <img id="imagePreview" src="https://via.placeholder.com/300x300?text=No+Image" alt="Preview" />
+                    </div>
+                    <div class="upload-btn-wrapper">
+                        <button class="btn-upload">Chọn ảnh</button>
+                        <input type="file" name="ImageFile" id="ImageFile" onchange="previewImage(this)" />
+                    </div>
+                    @Html.ValidationMessageFor(model => model.ImageFile, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <div class="card-header">Danh mục</div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label class="control-label">Chọn danh mục</label>
+                        @Html.DropDownListFor(model => model.Product.CategoryId,
+                                                  new SelectList(Model.Categories, "CategoryId", "Name"),
+                                                  "-- Chọn danh mục --",
+                                                  new { @class = "form-control custom-select" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <div class="card-header">Thẻ (Tags)</div>
+                <div class="card-body">
+                    <div class="tags-container">
+                        @foreach (var tag in Model.AllTags)
+                        {
+                            <label class="tag-item">
+                                <input type="checkbox" name="SelectedTagIds" value="@tag.TagId" />
+                                <span class="tag-text">@tag.Name</span>
+                            </label>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 20px;">
+                <button type="submit" class="btn-save-product">
+                    <i class="fa fa-save"></i> Lưu sản phẩm
+                </button>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>function previewImage(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    $('#imagePreview').attr('src', e.target.result);
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }</script>
+}

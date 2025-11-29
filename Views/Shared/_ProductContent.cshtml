@@ -1,0 +1,170 @@
+﻿@model IEnumerable<ShopQuanAo.Models.Product>
+
+@{
+    // Tạo ID duy nhất cho mỗi slider để không bị xung đột JS
+    string sliderId = ViewBag.SliderId ?? "slider-" + Guid.NewGuid().ToString().Substring(0, 8);
+    string tagName = ViewBag.TagName;
+}
+
+<div class="product-block">
+
+    <div class="slider-wrapper" id="@sliderId">
+
+        <button class="slider-btn left-btn">&#10094;</button>
+
+        <div class="product-slider">
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <div class="slide-item">
+                        @Html.Partial("_ProductItem", item)
+                    </div>
+                }
+            }
+            else
+            {
+                <p style="padding: 20px; text-align: center; width: 100%;">Đang cập nhật sản phẩm...</p>
+            }
+        </div>
+
+        <button class="slider-btn right-btn">&#10095;</button>
+    </div>
+
+    @if (!string.IsNullOrEmpty(tagName))
+    {
+        <div class="view-all-wrapper">
+            <a href="@Url.Action("NewProducts", "Home")" class="btn-view-all">
+                XEM TẤT CẢ SẢN PHẨM MỚI <i class="fa fa-angle-right"></i>
+            </a>
+        </div>
+    }
+</div>
+
+<style>
+    /* --- CẤU TRÚC CHUNG --- */
+    .product-block {
+        margin-bottom: 60px;
+        position: relative;
+    }
+
+    .slider-wrapper {
+        position: relative;
+        width: 100%;
+        padding: 0 20px;
+    }
+
+    /* --- KHUNG SLIDER (QUAN TRỌNG) --- */
+    .product-slider {
+        display: flex;
+        gap: 20px;
+        overflow-x: hidden; /* Dùng JS để trượt, nên ẩn thanh cuộn */
+        scroll-behavior: smooth;
+        padding: 10px 5px;
+        width: 100%; /* Đảm bảo chiếm 100% */
+    }
+
+    /* --- KÍCH THƯỚC 1 SẢN PHẨM (HIỂN THỊ 6 CÁI) --- */
+    .slide-item {
+        /* Tính toán: 6 sản phẩm và 5 khoảng gap 20px */
+        flex: 0 0 calc((100% - 100px) / 6);
+        max-width: calc((100% - 100px) / 6);
+        box-sizing: border-box;
+        transition: transform 0.3s ease;
+    }
+
+    /* --- NÚT ĐIỀU HƯỚNG --- */
+    .slider-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: #fff;
+        border: 1px solid #eee;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        cursor: pointer;
+        z-index: 10;
+        font-size: 18px;
+        color: #333;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .left-btn { left: 0px; }
+    .right-btn { right: 0px; }
+
+    /* --- NÚT XEM TẤT CẢ --- */
+    .view-all-wrapper { text-align: center; margin-top: 30px; }
+    .btn-view-all {
+        padding: 12px 35px;
+        border: 1px solid #333;
+        font-size: 14px;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: #333;
+        text-decoration: none;
+        background: transparent;
+    }
+
+</style>
+
+<script>
+    // Dùng ID động để script chạy riêng biệt cho từng slider (nếu trang có nhiều slider)
+    (function() {
+        const containerId = "@sliderId";
+
+        const initSlider = () => {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            const slider = container.querySelector(".product-slider");
+            const btnLeft = container.querySelector(".left-btn");
+            const btnRight = container.querySelector(".right-btn");
+
+            if(slider && btnLeft && btnRight) {
+                // Lấy kích thước item động (rộng 1 item + gap)
+                const firstItem = slider.querySelector(".slide-item");
+                const itemWidth = firstItem.offsetWidth;
+                const gap = 20;
+                const scrollAmount = itemWidth + gap;
+
+                // --- 1. Nút Next ---
+                btnRight.addEventListener("click", () => {
+                    slider.scrollLeft += scrollAmount;
+                });
+
+                // --- 2. Nút Prev ---
+                btnLeft.addEventListener("click", () => {
+                    slider.scrollLeft -= scrollAmount;
+                });
+
+                // --- 3. Kéo chuột để trượt (Drag to scroll) ---
+                let isDown = false;
+                let startX;
+                let scrollLeft;
+
+                slider.addEventListener('mousedown', (e) => {
+                    isDown = true;
+                    startX = e.pageX - slider.offsetLeft;
+                    scrollLeft = slider.scrollLeft;
+                    slider.style.cursor = 'grabbing';
+                });
+                slider.addEventListener('mouseleave', () => { isDown = false; slider.style.cursor = 'grab'; });
+                slider.addEventListener('mouseup', () => { isDown = false; slider.style.cursor = 'grab'; });
+
+                slider.addEventListener('mousemove', (e) => {
+                    if (!isDown) return;
+                    e.preventDefault();
+                    const x = e.pageX - slider.offsetLeft;
+                    const walk = (x - startX) * 2; // Tốc độ kéo
+                    slider.scrollLeft = scrollLeft - walk;
+                });
+            }
+        };
+
+        // Khởi tạo hàm (Chờ Partial View load xong)
+        initSlider();
+    })();
+</script>

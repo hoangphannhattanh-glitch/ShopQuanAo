@@ -1,0 +1,94 @@
+﻿@model ShopQuanAo.Models.Order
+
+@{
+    ViewBag.Title = "Chi tiết đơn hàng #" + Model.OrderId;
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="admin-page-header">
+    <h2 class="page-title">Chi tiết đơn hàng #@Model.OrderId</h2>
+    <div class="page-actions">
+        <a href="@Url.Action("Print", new { id = Model.OrderId })" target="_blank" class="btn btn-default" style="margin-right: 10px; border: 1px solid #ccc;">
+            <i class="fa fa-print"></i> In Hóa Đơn
+        </a>
+        <a href="@Url.Action("Index")" class="btn-back">Quay lại danh sách</a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="admin-card">
+            <div class="card-header">Danh sách sản phẩm</div>
+            <div class="card-body" style="padding: 0;">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Sản phẩm</th>
+                            <th>Giá</th>
+                            <th class="text-center">SL</th>
+                            <th class="text-right">Thành tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var detail in Model.OrderDetails)
+                        {
+                            <tr>
+                                <td>
+                                    <div style="display:flex; align-items:center;">
+                                        <img src="@Url.Content(detail.Product.ImageUrl)" style="width: 50px; height:50px; object-fit:cover; margin-right:10px; border:1px solid #eee;" />
+                                        <div>@detail.Product.Name</div>
+                                    </div>
+                                </td>
+                                <td>@detail.Price.ToString("N0")₫</td>
+                                <td class="text-center">x @detail.Quantity</td>
+                                <td class="text-right" style="font-weight:bold; color:#d40000;">
+                                    @((detail.Price * detail.Quantity).ToString("N0"))₫
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr style="background: #f9f9f9;">
+                            <td colspan="3" class="text-right" style="font-weight:bold; font-size:16px;">TỔNG CỘNG:</td>
+                            <td class="text-right" style="font-weight:bold; font-size:18px; color:#d40000;">
+                                @Model.TotalAmount.ToString("N0")₫
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="admin-card">
+            <div class="card-header">Thông tin giao hàng</div>
+            <div class="card-body">
+                <p><strong>Người nhận:</strong> @Model.ShipName</p>
+                <p><strong>SĐT:</strong> @Model.ShipPhone</p>
+                <p><strong>Địa chỉ:</strong> @Model.ShipAddress</p>
+                <p><strong>Ngày đặt:</strong> @Model.OrderDate.ToString("dd/MM/yyyy HH:mm")</p>
+            </div>
+        </div>
+
+        <div class="admin-card">
+            <div class="card-header">Xử lý đơn hàng</div>
+            <div class="card-body">
+                @using (Html.BeginForm("UpdateStatus", "AdminOrders", FormMethod.Post))
+                {
+                    @Html.Hidden("id", Model.OrderId)
+                    <div class="form-group">
+                        <label>Trạng thái hiện tại:</label>
+                        <select name="trangThai" class="form-control">
+                            <option value="Đang xử lý" @(Model.Status == "Đang xử lý" ? "selected" : "")>Đang xử lý</option>
+                            <option value="Đang giao hàng" @(Model.Status == "Đang giao hàng" ? "selected" : "")>Đang giao hàng</option>
+                            <option value="Đã giao" @(Model.Status == "Đã giao" ? "selected" : "")>Đã giao (Hoàn tất)</option>
+                            <option value="Đã hủy" @(Model.Status == "Đã hủy" ? "selected" : "")>Hủy đơn</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-save-product" style="width:100%;">Cập nhật trạng thái</button>
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,37 @@
+﻿@model IEnumerable<ShopQuanAo.Models.Product>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    // Lấy lại Sidebar
+    var categories = ViewBag.CategoriesList as IEnumerable<ShopQuanAo.Models.Category>;
+}
+
+<div class="container home-layout">
+    <aside class="sidebar-filter">
+        <h2 class="filter-title">BỘ LỌC</h2>
+        <div style="margin-bottom: 20px;">
+            <a href="@Url.Action("Index", "Home")" style="text-decoration:none; color: #333;">← Quay lại Trang chủ</a>
+        </div>
+    </aside>
+
+    <div class="main-content">
+        <div class="product-section-title" style="text-align: left; margin-top: 0;">
+            <h2 style="text-transform: uppercase;">@ViewBag.Title</h2>
+            <div class="underline" style="margin: 0;"></div>
+            <p style="margin-top: 10px; color: #666;">Tìm thấy @(Model != null ? Model.Count() : 0) sản phẩm</p>
+        </div>
+
+        <div class="product-list">
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    @Html.Partial("_ProductItem", item)
+                }
+            }
+            else
+            {
+                <p>Chưa có sản phẩm nào trong mục này.</p>
+            }
+        </div>
+    </div>
+</div>

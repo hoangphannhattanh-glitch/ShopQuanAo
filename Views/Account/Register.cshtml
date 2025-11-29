@@ -1,0 +1,64 @@
+﻿@model ShopQuanAo.Models.RegisterViewModel
+@{
+    ViewBag.Title = "Đăng ký";
+    // Chúng ta vẫn dùng Layout chung, nhưng sẽ bọc nội dung trong 1 container mới
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="auth-page-container">
+    <div class="auth-content-wrapper">
+
+        <div class="auth-tabs">
+            <a href="@Url.Action("Login", "Account")" class="auth-tab-link">Đăng nhập</a>
+            <span class="auth-tab-divider">|</span>
+            <span class="auth-tab-link active">Đăng ký</span>
+        </div>
+
+        @using (Html.BeginForm("Register", "Account", FormMethod.Post, new { @class = "auth-form-body", role = "form" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary("", new { @class = "text-danger" })
+
+            <div class="form-group">
+                <input type="text" name="FirstName" class="form-control" placeholder="Họ" />
+            </div>
+
+            <div class="form-group">
+                <input type="text" name="LastName" class="form-control" placeholder="Tên" />
+            </div>
+
+            <div class="form-group gender-group">
+                <input type="radio" name="Gender" value="Nữ" id="gender_female" />
+                <label for="gender_female">Nữ</label>
+                <input type="radio" name="Gender" value="Nam" id="gender_male" style="margin-left: 20px;" />
+                <label for="gender_male">Nam</label>
+            </div>
+
+            <div class="form-group">
+                <input type="text" name="Birthday" class="form-control" placeholder="mm/dd/yyyy" onfocus="(this.type='date')" onblur="(this.type='text')" />
+            </div>
+
+            <div class="form-group">
+                @Html.TextBoxFor(m => m.Email, new { @class = "form-control", placeholder = "Email" })
+            </div>
+            <div class="form-group">
+                @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = "Mật khẩu" })
+            </div>
+            <div class="form-group">
+                @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control", placeholder = "Xác nhận mật khẩu" })
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn-submit-auth">ĐĂNG KÝ</button>
+            </div>
+
+            <div class="auth-links">
+                Bạn đã có tài khoản? @Html.ActionLink("Đăng nhập ngay", "Login")
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

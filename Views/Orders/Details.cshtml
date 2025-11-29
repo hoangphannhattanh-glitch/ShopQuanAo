@@ -1,0 +1,51 @@
+﻿@model ShopQuanAo.Models.Order
+@{
+    ViewBag.Title = "Chi tiết đơn hàng #" + Model.OrderId;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container" style="margin-top: 40px; margin-bottom: 50px;">
+    <h3>Chi tiết đơn hàng #@Model.OrderId</h3>
+    <p>Ngày đặt: @Model.OrderDate.ToString("dd/MM/yyyy") | Trạng thái: <strong>@Model.Status</strong></p>
+
+    <div class="row">
+        <div class="col-md-8">
+            <table class="table table-bordered" style="background: #fff;">
+                <thead>
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th>Giá</th>
+                        <th>Số lượng</th>
+                        <th>Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var detail in Model.OrderDetails)
+                    {
+                        <tr>
+                            <td>
+                                <img src="@Url.Content(detail.Product.ImageUrl)" style="width: 50px; margin-right: 10px;" />
+                                @detail.Product.Name
+                            </td>
+                            <td>@detail.Price.ToString("N0")₫</td>
+                            <td class="text-center">@detail.Quantity</td>
+                            <td style="color: #d40000;">@((detail.Price * detail.Quantity).ToString("N0"))₫</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="col-md-4">
+            <div style="background: #f9f9f9; padding: 20px; border-radius: 8px;">
+                <h4>Thông tin giao hàng</h4>
+                <hr />
+                <p><strong>Người nhận:</strong> @Model.ShipName</p>
+                <p><strong>SĐT:</strong> @Model.ShipPhone</p>
+                <p><strong>Địa chỉ:</strong> @Model.ShipAddress</p>
+                <hr />
+                <h4 style="color: #d40000;">Tổng tiền: @Model.TotalAmount.ToString("N0")₫</h4>
+                <a href="@Url.Action("Index")" class="btn btn-default btn-block">Quay lại danh sách</a>
+            </div>
+        </div>
+    </div>
+</div>

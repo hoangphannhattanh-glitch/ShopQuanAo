@@ -1,0 +1,189 @@
+﻿@model ShopQuanAo.Models.IndexViewModel
+@{
+    ViewBag.Title = "Manage";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<style>
+        /* ============================
+       GLOBAL STYLE — ZARA / HM
+    ============================ */
+        .account-wrapper {
+            margin: 60px 0 100px;
+            font-family: "Helvetica Neue", Arial, sans-serif;
+            color: #111;
+        }
+
+        /* PAGE TITLE */
+        .account-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .account-line {
+            width: 70px;
+            height: 2px;
+            background: #111;
+            margin: 15px auto 50px;
+        }
+
+        /* ============================
+       SIDEBAR
+    ============================ */
+        .account-sidebar {
+            border: 1px solid #e5e5e5;
+            border-radius: 0;
+            padding: 30px 20px;
+            background: #fff;
+        }
+
+        .sidebar-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 25px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+        }
+
+            .sidebar-menu li {
+                margin-bottom: 18px;
+            }
+
+            .sidebar-menu a {
+                color: #222;
+                font-size: 14px;
+                text-decoration: none;
+                letter-spacing: 0.5px;
+                transition: 0.2s;
+            }
+
+                .sidebar-menu a:hover {
+                    opacity: 0.6;
+                }
+
+            .sidebar-menu .active {
+                font-weight: 700;
+            }
+
+        /* ============================
+       CONTENT AREA
+    ============================ */
+    .account-box {
+        border: 1px solid #e5e5e5;
+        background: white;
+        padding: 100px 90px 80px;
+    }
+
+    .section-header {
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 35px;
+        margin-top: -10px;
+    }
+
+        /* INFO LINES */
+        .info-row {
+            margin-bottom: 30px;
+        }
+
+        .info-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .info-value {
+            font-size: 15px;
+            margin-top: 6px;
+            color: #111;
+        }
+
+        .view-address {
+            text-decoration: underline;
+            font-size: 13px;
+            color: #111;
+        }
+
+            .view-address:hover {
+                opacity: 0.6;
+            }
+
+        /* EMPTY ORDER BOX */
+    .empty-order-box {
+        margin-top: 50px; /* tăng khoảng cách trên */
+        padding: 50px 40px; /* tăng padding trong box */
+        background: #fafafa;
+        border: 1px solid #e6e6e6;
+        font-size: 16px; /* tăng chữ */
+        letter-spacing: 0.5px; /* hơi rộng chữ */
+        border-radius: 8px; /* bo góc đẹp hơn */
+        text-align: center; /* căn chữ giữa */
+        width: 100%;
+    }
+</style>
+
+<div class="container account-wrapper">
+<div class="row">
+
+    <!-- SIDEBAR -->
+    <div class="col-md-3 col-sm-12">
+        <div class="account-sidebar">
+            <div class="sidebar-title">Tài khoản</div>
+
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active">Thông tin tài khoản</a></li>
+                <li><a href="#">Danh sách địa chỉ</a></li>
+                <li><a href="@Url.Action("ChangePassword", "Manage")">Đổi mật khẩu</a></li>
+
+                <li style="margin-top: 30px;">
+                    @using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <a href="javascript:document.getElementById('logoutForm').submit()">Đăng xuất</a>
+                    }
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="col-md-9 col-sm-12">
+        <div class="account-box">
+
+            <div class="section-header">Thông tin tài khoản</div>
+
+            <div class="info-row">
+                <div class="info-label">Họ tên</div>
+                <div class="info-value">@User.Identity.Name</div>
+            </div>
+
+            <div class="info-row">
+                <div class="info-label">Email</div>
+                <div class="info-value">@User.Identity.Name</div>
+            </div>
+
+            <div class="info-row">
+                <div class="info-label">Quốc gia</div>
+                <div class="info-value">Vietnam</div>
+            </div>
+
+            <a href="#" class="view-address">Quản lý địa chỉ</a>
+
+            
+
+        </div>
+    </div>
+</div>
+
+</div>

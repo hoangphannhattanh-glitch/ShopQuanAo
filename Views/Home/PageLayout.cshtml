@@ -1,0 +1,123 @@
+﻿@model IEnumerable<ShopQuanAo.Models.Product>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="breadcrumb-container" style="background: #f5f5f5; padding: 10px 20px; margin-bottom: 20px; font-size: 14px;">
+    <div class="container" style="padding: 0; margin: 0 auto;">
+        <a href="@Url.Action("Index", "Home")" style="color: #666; text-decoration: none;">Trang chủ</a>
+        <span style="margin: 0 5px; color: #ccc;">/</span>
+        <span style="color: #000; font-weight: bold;">@ViewBag.Title</span>
+    </div>
+</div>
+
+<div class="container">
+    <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 5px; text-transform: uppercase;">@ViewBag.Title</h2>
+    <p style="font-size: 14px; color: #666; margin-bottom: 30px;">@Model.Count() sản phẩm</p>
+</div>
+
+<div class="container">
+    <aside class="filter">
+        <h2>Bộ lọc</h2>
+
+        @if (ViewBag.CategoriesList != null)
+        {
+            foreach (var category in (IEnumerable<ShopQuanAo.Models.Category>)ViewBag.CategoriesList)
+            {
+                <h3 class="accordion-header">@category.Name</h3>
+                <div class="accordion-content">
+                    <ul class="sub-list">
+                        @if (!string.IsNullOrEmpty(category.Description))
+                        {
+                            var subItems = category.Description.Split(',');
+                            foreach (var subItem in subItems)
+                            {
+                                <li><a href="#" class="filter-link">@subItem.Trim()</a></li>
+
+                            }
+                        }
+                        else
+                        {
+                            <li><a href="#">(Chưa có danh mục con)</a></li>
+                        }
+                    </ul>
+                </div>
+            }
+        }
+
+        <h3 class="accordion-header active">Thẻ (Tags)</h3>
+        <div class="accordion-content open">
+            <div class="sizes" style="padding-top: 10px;">
+                @if (ViewBag.TagsList != null)
+                {
+                    foreach (var tag in (IEnumerable<ShopQuanAo.Models.Tag>)ViewBag.TagsList)
+                    {
+                        <button class="filter-link">@tag.Name</button>
+                    }
+                }
+            </div>
+        </div>
+
+        <h3 class="accordion-header">Màu sắc</h3>
+        <div class="accordion-content">
+            <div class="colors" style="padding: 10px 0;">
+                <div class="color red"></div>
+                <div class="color blue"></div>
+                <div class="color white"></div>
+                <div class="color black"></div>
+            </div>
+        </div>
+
+        <h3 class="accordion-header">Khoảng giá</h3>
+        <div class="accordion-content">
+            <div class="price-range" style="padding: 10px 0;">
+                <div class="price-values">
+                    <span>0₫</span>
+                    <span>3tr</span>
+                </div>
+                <input type="range" id="priceRange" min="0" max="3000000" value="3000000" step="50000">
+            </div>
+        </div>
+
+        <button id="reset" class="reset-btn">Đặt lại</button>
+    </aside>
+
+    <main class="product-list">
+        @if (Model.Count() == 0)
+        {
+            <p style="width: 100%; text-align: center;">Chưa có sản phẩm nào trong mục này.</p>
+        }
+
+        @foreach (var item in Model)
+        {
+            <div class="product-card"
+                 data-category="@item.Category?.Name.ToLower()"
+                 data-color="@item.Color?.ToLower()"
+                 data-size="@item.Size?.ToUpper()"
+                 data-price="@item.Price">
+
+                <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? Url.Content("~/Images/no-image.png") : Url.Content(item.ImageUrl))"
+                     alt="@item.Name">
+
+                <h4>@item.Name</h4>
+                <div style="display: flex; justify-content: center; gap: 10px; align-items: center;">
+                    @if (ViewBag.Title == "Danh mục Sale")
+                    {
+                        <span style="text-decoration: line-through; color: #999; font-size: 13px;">@( (item.Price * 1.2m).ToString("N0") )₫</span>
+                    }
+                    <p style="color: red; font-weight: bold; margin: 0;">@item.Price.ToString("N0")₫</p>
+                </div>
+
+                @if (ViewBag.Title == "Danh mục Sale")
+                {
+                    <div style="position: absolute; top: 10px; left: 10px; background: red; color: white; padding: 2px 6px; font-size: 12px; border-radius: 3px;">-20%</div>
+                }
+            </div>
+        }
+    </main>
+</div>
+
+@section scripts {
+    <script src="@Url.Content("~/Scripts/app.js")"></script>
+    <script src="@Url.Content("~/Scripts/sp.js")"></script>
+}

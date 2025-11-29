@@ -1,0 +1,90 @@
+﻿@model ShopQuanAo.Models.Order
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hóa đơn #@Model.OrderId</title>
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 14px; color: #333; }
+        .invoice-box {
+            max-width: 800px; margin: auto; padding: 30px;
+            border: 1px solid #eee;
+            box-shadow: 0 0 10px rgba(0, 0, 0, .15);
+            font-size: 16px; line-height: 24px;
+        }
+        .header { display: flex; justify-content: space-between; margin-bottom: 20px; }
+        .header h1 { margin: 0; color: #333; }
+        .info-table { width: 100%; margin-bottom: 20px; }
+        .info-table td { padding: 5px; vertical-align: top; }
+
+        .product-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .product-table th { background: #eee; text-align: left; padding: 10px; border: 1px solid #ddd; }
+        .product-table td { padding: 10px; border: 1px solid #ddd; }
+
+        .total { text-align: right; margin-top: 20px; font-size: 20px; font-weight: bold; color: #d40000; }      
+
+        .btn-print {
+            display: block; width: 100%; padding: 10px; margin-top: 20px;
+            background: #333; color: #fff; text-align: center; text-decoration: none; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="invoice-box">
+        <div class="header">
+            <div>
+                <h1>TORANO SHOP</h1>
+                <p>Địa chỉ: Hà Nội, Việt Nam<br>Hotline: 0987.654.321</p>
+            </div>
+            <div style="text-align: right;">
+                <h2>HÓA ĐƠN BÁN HÀNG</h2>
+                <p>Mã đơn: #@Model.OrderId<br>Ngày: @Model.OrderDate.ToString("dd/MM/yyyy")</p>
+            </div>
+        </div>
+
+        <table class="info-table">
+            <tr>
+                <td>
+                    <strong>Khách hàng:</strong><br>
+                    @Model.ShipName<br>
+                    @Model.ShipPhone<br>
+                    @Model.ShipAddress
+                </td>
+            </tr>
+        </table>
+
+        <table class="product-table">
+            <thead>
+                <tr>
+                    <th>Sản phẩm</th>
+                    <th width="15%">Đơn giá</th>
+                    <th width="10%">SL</th>
+                    <th width="20%" style="text-align: right;">Thành tiền</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.OrderDetails)
+                {
+                    <tr>
+                        <td>@item.Product.Name</td>
+                        <td>@item.Price.ToString("N0")</td>
+                        <td style="text-align: center;">@item.Quantity</td>
+                        <td style="text-align: right;">@((item.Price * item.Quantity).ToString("N0"))</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="total">
+            Tổng cộng: @Model.TotalAmount.ToString("N0") VNĐ
+        </div>
+
+        <button onclick="window.print()" class="btn-print">IN HÓA ĐƠN</button>
+    </div>
+
+</body>
+</html>
